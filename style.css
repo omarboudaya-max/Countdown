@@ -1,0 +1,169 @@
+:root {
+    --purple: #a855f7;
+    --purple-glow: rgba(168, 85, 247, 0.5);
+    --bg-black: #050505;
+    --text-white: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: 'Space Grotesk', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    /* Let clicks pass through to particles if needed, but we want mouse move */
+}
+
+.logo-container {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    filter: invert(1) grayscale(1) contrast(200) invert(1) drop-shadow(0 0 15px var(--purple-glow));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.main-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(to bottom, #ffffff 0%, var(--purple) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    position: relative;
+    display: inline-block;
+}
+
+.countdown {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.digits-wrapper {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.digit-container {
+    height: 100px;
+    width: 65px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    transition: opacity 0.3s, width 0.3s, margin 0.3s;
+}
+
+.digit {
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 100px;
+    position: absolute;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    text-shadow: 0 0 20px var(--purple-glow);
+    filter: blur(0);
+    transform: perspective(400px) rotateX(0deg) translateY(0);
+    opacity: 1;
+}
+
+.digit.exit {
+    transform: perspective(400px) rotateX(120deg) translateY(100%);
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.digit.enter {
+    transform: perspective(400px) rotateX(-120deg) translateY(-100%);
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.separator {
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--purple);
+    padding-bottom: 1.5rem;
+    text-shadow: 0 0 10px var(--purple-glow);
+}
+
+.label {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2rem;
+    color: var(--purple);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .countdown {
+        gap: 1rem;
+    }
+
+    .digit-container {
+        height: 60px;
+        width: 40px;
+    }
+
+    .digit {
+        font-size: 3.5rem;
+        line-height: 60px;
+    }
+
+    .separator {
+        font-size: 2.5rem;
+    }
+
+    .main-title {
+        font-size: 1rem;
+        letter-spacing: 0.2rem;
+    }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to Change</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="container">
+        <div class="logo-container">
+            <img src="logo.jpg" alt="Logo" class="logo">
+        </div>
+        <h1 class="main-title">your life will change in</h1>
+
+        <div class="countdown" id="countdown">
+            <!-- Days -->
+            <div class="time-block">
+                <div class="digits-wrapper">
+                    <div class="digit-container" id="days-1"></div>
+                    <div class="digit-container" id="days-2"></div>
+                </div>
+                <span class="label">DAYS</span>
+            </div>
+
+            <div class="separator">:</div>
+
+            <!-- Hours -->
+            <div class="time-block">
+                <div class="digits-wrapper">
+                    <div class="digit-container" id="hours-1"></div>
+                    <div class="digit-container" id="hours-2"></div>
+                </div>
+                <span class="label">HOURS</span>
+            </div>
+
+            <div class="separator">:</div>
+
+            <!-- Minutes -->
+            <div class="time-block">
+                <div class="digits-wrapper">
+                    <div class="digit-container" id="minutes-1"></div>
+                    <div class="digit-container" id="minutes-2"></div>
+                </div>
+                <span class="label">MINUTES</span>
+            </div>
+
+            <div class="separator">:</div>
+
+            <!-- Seconds -->
+            <div class="time-block">
+                <div class="digits-wrapper">
+                    <div class="digit-container" id="seconds-1"></div>
+                    <div class="digit-container" id="seconds-2"></div>
+                </div>
+                <span class="label">SECONDS</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

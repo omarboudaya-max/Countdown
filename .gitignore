@@ -1,0 +1,4 @@
+.gemini/
+.git/
+# Include project assets
+*.webp
