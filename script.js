@@ -93,7 +93,7 @@ initCanvas();
 animate();
 
 // --- Countdown Logic ---
-const targetDate = new Date('2026-02-12T17:00:00').getTime();
+const targetDate = new Date('2026-02-16T17:00:00').getTime();
 
 const units = ['days', 'hours', 'minutes', 'seconds'];
 let previousValues = {
